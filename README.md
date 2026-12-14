@@ -4,6 +4,10 @@
 
 MMI Converter is a Windows utility for converting original LaserActive `.mmi` disc images to smaller Motion JPEG `.mjmmi` playback images for the Sega Mega-LD and NEC LD-ROM² PACs.
 
+![MMI Converter showing the main window with two sample discs, estimated output sizes, and the JPEG quality slider](docs/images/mmi-converter.png)
+
+*Example queue with sample disc images and size estimates.*
+
 ## Download
 
 Download the Windows x64 ZIP from the [latest release](https://github.com/JDawgTechie/MMI-Converter/releases/latest). It requires the [.NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Extract the ZIP and open `MMI Converter.exe`.
