@@ -177,7 +177,6 @@
                                Orientation="{TemplateBinding Orientation}" ViewportSize="{TemplateBinding ViewportSize}"
                                Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
                             <Track.Resources>
-                                <!-- WPF Track uses half of these metrics for its minimum thumb length. -->
                                 <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarButtonHeightKey}">68</sys:Double>
                                 <sys:Double x:Key="{x:Static SystemParameters.HorizontalScrollBarButtonWidthKey}">68</sys:Double>
                             </Track.Resources>
