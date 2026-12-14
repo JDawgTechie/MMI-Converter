@@ -10,9 +10,14 @@ MMI Converter is a Windows utility for converting original LaserActive `.mmi` di
 
 ## Download
 
-Download the Windows x64 ZIP from the [latest release](https://github.com/JDawgTechie/MMI-Converter/releases/latest). It requires the [.NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Extract the ZIP and open `MMI Converter.exe`.
+Both Windows x64 builds are available on the [Releases page](https://github.com/JDawgTechie/MMI-Converter/releases/latest).
 
-Each release includes `SHA256SUMS.txt` for verifying its ZIP. To play converted discs, use the [ares build with Motion JPEG LaserActive support](https://github.com/JDawgTechie/ares/releases).
+| Build | Runtime |
+| --- | --- |
+| Self-contained | Includes .NET. No separate runtime installation is needed. |
+| Requires .NET 10 | Smaller download. Requires the [.NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/download/dotnet/10.0). |
+
+Extract the ZIP and open `MMI Converter.exe`. The release includes `SHA256SUMS.txt` for verifying the ZIPs. To play converted discs, use the [ares build with Motion JPEG LaserActive support](https://github.com/JDawgTechie/ares/releases).
 
 ## Usage
 
@@ -25,7 +30,7 @@ Original captures with 910 × 525 RGB QON video are supported. Conversion preser
 
 ## Build from source
 
-Open `MMI Converter.slnx` in Visual Studio with the .NET desktop development workload and .NET 10 SDK. Build the solution in Release. The single-file executable appears in the project's `bin\Release` folder. It requires the x64 .NET 10 Desktop Runtime.
+Open `MMI Converter.slnx` in Visual Studio with the .NET desktop development workload and .NET 10 SDK. Build the solution in Release. The single-file build that requires .NET 10 appears in `bin/Release`, and the self-contained build appears in `bin/Release/Self-contained`.
 
 Keep `Native` and `ThirdParty` with the project. They contain the native build inputs, license notices, and the FFmpeg source archive. A normal Release build uses Visual Studio's shared NuGet cache and bundles the app as part of the build.
 

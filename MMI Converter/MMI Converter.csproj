@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>MmiConverter</RootNamespace>
     <AssemblyName>MMI Converter</AssemblyName>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <ApplicationIcon>Assets\MmiConverter.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
@@ -36,13 +36,16 @@
   </ItemGroup>
   <ItemGroup Condition="'$(Configuration)' == 'Release'">
     <UpToDateCheckBuilt Include="$(PublishDir)$(AssemblyName).exe" />
+    <UpToDateCheckBuilt Include="$(PublishDir)Self-contained\$(AssemblyName).exe" Condition="'$(SelfContained)' != 'true'" />
   </ItemGroup>
   <Target Name="BundleReleaseOutput" AfterTargets="Build"
-          Condition="'$(Configuration)' == 'Release' and '$(DesignTimeBuild)' != 'true'"
+          Condition="'$(Configuration)' == 'Release' and '$(DesignTimeBuild)' != 'true' and '$(SelfContained)' != 'true'"
           DependsOnTargets="PrepareForPublish;ComputeAndCopyFilesToPublishDirectory">
     <Message Importance="High" Text="$(MSBuildProjectName) -> $(PublishedSingleFilePath)" />
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Publish"
+             Properties="SelfContained=true;CopyLocalLockFileAssemblies=false;EnableCompressionInSingleFile=true;PublishDir=$(PublishDir)Self-contained\;OutputPath=$(BaseIntermediateOutputPath)Self-contained\$(Configuration)\build\;IntermediateOutputPath=$(BaseIntermediateOutputPath)Self-contained\$(Configuration)\intermediate\" />
   </Target>
   <Target Name="CleanReleaseOutput" AfterTargets="Clean" Condition="'$(Configuration)' == 'Release'">
-    <Delete Files="$(PublishDir)$(AssemblyName).exe" />
+    <Delete Files="$(PublishDir)$(AssemblyName).exe;$(PublishDir)Self-contained\$(AssemblyName).exe" />
   </Target>
 </Project>
