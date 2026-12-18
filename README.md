@@ -28,6 +28,19 @@ Extract the ZIP and open `MMI Converter.exe`. The release includes `SHA256SUMS.t
 
 Original captures with 910 × 525 RGB QON video are supported. Conversion preserves game and audio data and compresses the video. Keep the original `.mmi` files for archival use because the video compression is lossy. A conversion temporarily needs space for encoded data beside the source.
 
+## Requirements
+
+### Requirements to run the application
+
+- A 64-bit Windows PC running a [version of Windows supported by .NET 10](https://learn.microsoft.com/en-us/dotnet/core/install/windows#supported-versions).
+- For the **Requires .NET 10** build, install the [Microsoft .NET 10 Windows Desktop Runtime for x64](https://dotnet.microsoft.com/download/dotnet/10.0). The **Self-contained** build includes the runtime.
+- Free space beside the source disc image for the output and temporary conversion files. The encoder and FFmpeg are included.
+
+### Requirements to build the application
+
+- Windows with [Visual Studio 2026](https://visualstudio.microsoft.com/), the **.NET desktop development** workload, and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+- Keep the checked-in `Native` and `ThirdParty` folders with the project. The standard build uses the bundled native tools. Rebuilding those tools separately uses the toolchains described below.
+
 ## Build from source
 
 Open `MMI Converter.slnx` in Visual Studio with the .NET desktop development workload and .NET 10 SDK. Build the solution in Release. The single-file build that requires .NET 10 appears in `bin/Release`, and the self-contained build appears in `bin/Release/Self-contained`.
